@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF Rebalancer - Portfolio Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ETF Rebalancer</h1>
+            <p class="subtitle">Optimisez votre stratégie d'investissement mensuel</p>
+        </header>
+
+        <!-- Section Configuration des Cibles -->
+        <section class="card targets-section">
+            <h2>Répartition Cible</h2>
+            <div class="target-controls">
+                <div class="target-control">
+                    <label for="target-sp500">
+                        <span class="etf-name">S&P 500</span>
+                        <span class="target-value" id="target-sp500-value">45%</span>
+                    </label>
+                    <input type="range" id="target-sp500" min="0" max="100" value="45" step="1">
+                </div>
+                <div class="target-control">
+                    <label for="target-stoxx600">
+                        <span class="etf-name">STOXX 600</span>
+                        <span class="target-value" id="target-stoxx600-value">35%</span>
+                    </label>
+                    <input type="range" id="target-stoxx600" min="0" max="100" value="35" step="1">
+                </div>
+                <div class="target-control">
+                    <label for="target-emerging">
+                        <span class="etf-name">Emerging Markets</span>
+                        <span class="target-value" id="target-emerging-value">20%</span>
+                    </label>
+                    <input type="range" id="target-emerging" min="0" max="100" value="20" step="1">
+                </div>
+            </div>
+            <div class="total-indicator" id="total-indicator">
+                Total: <span id="total-percentage">100</span>%
+            </div>
+        </section>
+
+        <!-- Section des ETFs -->
+        <div class="demo-actions">
+            <button id="load-demo-btn" class="demo-button">Charger des données d'exemple</button>
+        </div>
+
+        <section class="etfs-grid">
+            <!-- S&P 500 -->
+            <div class="card etf-card" data-etf="sp500">
+                <div class="etf-header">
+                    <h3>S&P 500</h3>
+                    <div class="etf-badge">US</div>
+                </div>
+                <div class="input-group">
+                    <label for="sp500-amount">Montant actuel (€)</label>
+                    <input type="number" id="sp500-amount" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="sp500-price">Prix unitaire (€)</label>
+                    <input type="number" id="sp500-price" placeholder="0.00" step="0.01" min="0.01">
+                </div>
+                <div class="etf-stats">
+                    <div class="stat">
+                        <span class="stat-label">Actions détenues</span>
+                        <span class="stat-value" id="sp500-shares">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">% Actuel</span>
+                        <span class="stat-value" id="sp500-current-pct">0%</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="sp500-progress"></div>
+                    <div class="progress-target" id="sp500-target-marker"></div>
+                </div>
+                <div class="deviation" id="sp500-deviation"></div>
+            </div>
+
+            <!-- STOXX 600 -->
+            <div class="card etf-card" data-etf="stoxx600">
+                <div class="etf-header">
+                    <h3>STOXX 600</h3>
+                    <div class="etf-badge">EU</div>
+                </div>
+                <div class="input-group">
+                    <label for="stoxx600-amount">Montant actuel (€)</label>
+                    <input type="number" id="stoxx600-amount" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="stoxx600-price">Prix unitaire (€)</label>
+                    <input type="number" id="stoxx600-price" placeholder="0.00" step="0.01" min="0.01">
+                </div>
+                <div class="etf-stats">
+                    <div class="stat">
+                        <span class="stat-label">Actions détenues</span>
+                        <span class="stat-value" id="stoxx600-shares">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">% Actuel</span>
+                        <span class="stat-value" id="stoxx600-current-pct">0%</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="stoxx600-progress"></div>
+                    <div class="progress-target" id="stoxx600-target-marker"></div>
+                </div>
+                <div class="deviation" id="stoxx600-deviation"></div>
+            </div>
+
+            <!-- Emerging Markets -->
+            <div class="card etf-card" data-etf="emerging">
+                <div class="etf-header">
+                    <h3>Emerging Markets</h3>
+                    <div class="etf-badge">EM</div>
+                </div>
+                <div class="input-group">
+                    <label for="emerging-amount">Montant actuel (€)</label>
+                    <input type="number" id="emerging-amount" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="emerging-price">Prix unitaire (€)</label>
+                    <input type="number" id="emerging-price" placeholder="0.00" step="0.01" min="0.01">
+                </div>
+                <div class="etf-stats">
+                    <div class="stat">
+                        <span class="stat-label">Actions détenues</span>
+                        <span class="stat-value" id="emerging-shares">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">% Actuel</span>
+                        <span class="stat-value" id="emerging-current-pct">0%</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="emerging-progress"></div>
+                    <div class="progress-target" id="emerging-target-marker"></div>
+                </div>
+                <div class="deviation" id="emerging-deviation"></div>
+            </div>
+        </section>
+
+        <!-- Section Recommandations -->
+        <section class="recommendations-section">
+            <h2>Recommandations d'Investissement</h2>
+
+            <!-- Investment Configuration -->
+            <div class="card investment-config">
+                <div class="config-inputs">
+                    <div class="input-group">
+                        <label for="total-investment">Montant total à investir (€)</label>
+                        <input type="number" id="total-investment" value="750" step="50" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="num-investments">Nombre max d'investissements (optionnel)</label>
+                        <input type="number" id="num-investments" value="" step="1" min="1" max="10" placeholder="Auto">
+                    </div>
+                </div>
+                <p class="config-help">Laissez le nombre d'investissements vide pour une optimisation automatique</p>
+            </div>
+
+            <div class="recommendations-grid" id="recommendations-container">
+                <!-- Recommendations will be generated dynamically -->
+            </div>
+
+            <!-- Visualisation finale -->
+            <div class="card final-allocation">
+                <h3>Comparaison des Répartitions</h3>
+                <div class="allocation-bars" id="allocation-visualization">
+                    <!-- S&P 500 -->
+                    <div class="allocation-group">
+                        <div class="allocation-header">
+                            <span class="allocation-etf-name">S&P 500</span>
+                            <span class="allocation-target-badge" id="target-sp500-badge">Cible: 45%</span>
+                        </div>
+                        <div class="allocation-comparison">
+                            <div class="comparison-item">
+                                <span class="comparison-label">Actuel</span>
+                                <div class="comparison-bar-wrapper">
+                                    <div class="comparison-bar current" id="current-sp500-bar"></div>
+                                </div>
+                                <span class="comparison-value" id="current-sp500-value">0%</span>
+                            </div>
+                            <div class="comparison-item after-item">
+                                <span class="comparison-label">Après</span>
+                                <div class="comparison-bar-wrapper">
+                                    <div class="comparison-bar after" id="after-sp500-bar"></div>
+                                </div>
+                                <span class="comparison-value" id="after-sp500-value">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STOXX 600 -->
+                    <div class="allocation-group">
+                        <div class="allocation-header">
+                            <span class="allocation-etf-name">STOXX 600</span>
+                            <span class="allocation-target-badge" id="target-stoxx600-badge">Cible: 35%</span>
+                        </div>
+                        <div class="allocation-comparison">
+                            <div class="comparison-item">
+                                <span class="comparison-label">Actuel</span>
+                                <div class="comparison-bar-wrapper">
+                                    <div class="comparison-bar current" id="current-stoxx600-bar"></div>
+                                </div>
+                                <span class="comparison-value" id="current-stoxx600-value">0%</span>
+                            </div>
+                            <div class="comparison-item after-item">
+                                <span class="comparison-label">Après</span>
+                                <div class="comparison-bar-wrapper">
+                                    <div class="comparison-bar after" id="after-stoxx600-bar"></div>
+                                </div>
+                                <span class="comparison-value" id="after-stoxx600-value">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emerging Markets -->
+                    <div class="allocation-group">
+                        <div class="allocation-header">
+                            <span class="allocation-etf-name">Emerging Markets</span>
+                            <span class="allocation-target-badge" id="target-emerging-badge">Cible: 20%</span>
+                        </div>
+                        <div class="allocation-comparison">
+                            <div class="comparison-item">
+                                <span class="comparison-label">Actuel</span>
+                                <div class="comparison-bar-wrapper">
+                                    <div class="comparison-bar current" id="current-emerging-bar"></div>
+                                </div>
+                                <span class="comparison-value" id="current-emerging-value">0%</span>
+                            </div>
+                            <div class="comparison-item after-item">
+                                <span class="comparison-label">Après</span>
+                                <div class="comparison-bar-wrapper">
+                                    <div class="comparison-bar after" id="after-emerging-bar"></div>
+                                </div>
+                                <span class="comparison-value" id="after-emerging-value">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>ETF Rebalancer - Optimisez votre stratégie d'investissement</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
